@@ -1,0 +1,529 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+body {
+  background: radial-gradient(circle at center, #b30000, #000);
+  color: #fff;
+  overflow-x: hidden;
+}
+
+/* ================= SMOOTH SCROLL ================= */
+html {
+  scroll-behavior: smooth;
+}
+
+/* ================= HERO ================= */
+.hero {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  align-items: center;
+  padding: 80px;
+  position: relative;
+}
+
+.small-text {
+  letter-spacing: 3px;
+  opacity: 0.8;
+  font-size: 13px;
+}
+
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 100px;
+  margin-top: 10px;
+}
+
+.dots span {
+  width: 10px;
+  height: 10px;
+  background: #fff;
+  border-radius: 50%;
+  display: inline-block;
+  margin-right: 8px;
+}
+
+.hero-center img {
+  width: 800px;
+  border-radius: 50px;
+}
+
+/* ================= NAV ACTIVE LINK ================= */
+.pill-links a.active,
+.pill-nav a.active {
+  background: #fff;
+  color: #b30000;
+  font-weight: 600;
+  box-shadow: 0 0 15px rgba(255, 255, 255, 0.6);
+}
+
+.pill-links a.active::after,
+.pill-nav a.active::after {
+  background: #b30000;
+}
+
+/* ================= PILL NAV ================= */
+.pill-nav,
+.pill-links {
+  margin-top: 30px;
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.pill-links {
+  margin-top: 10px;
+}
+
+.pill-links a,
+.pill-nav a {
+  background: rgba(255, 255, 255, 0.2);
+  padding: 8px 20px;
+  border-radius: 30px;
+  font-size: 12px;
+  color: #fff;
+  text-decoration: none;
+  transition: 0.3s;
+  position: relative;
+}
+
+.pill-links a::after,
+.pill-nav a::after {
+  content: '';
+  width: 8px;
+  height: 8px;
+  background: #fff;
+  border-radius: 50%;
+  margin-left: 6px;
+  display: inline-block;
+}
+
+.pill-links a:hover,
+.pill-nav a:hover {
+  background: rgba(255, 255, 255, 0.35);
+}
+
+/* ================= HERO DESCRIPTION ================= */
+.hero-desc {
+  margin-top: 20px;
+  font-size: 13px;
+  line-height: 1.6;
+  opacity: 0.85;
+}
+
+/* ================= FLOATING HERO ICON ================= */
+.floating-icons img {
+  position: absolute;
+  width: 300px;
+  bottom: 100px;
+  right: 200px;
+}
+
+/* ================= SECTIONS ================= */
+section {
+  padding: 120px 80px;
+  text-align: center;
+  scroll-margin-top: 100px;
+}
+
+h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 42px;
+  margin-bottom: 60px;
+}
+
+/* ================= SKILLS ================= */
+.skills {
+  position: relative;
+  overflow: hidden;
+}
+
+/* Floating Container */
+.skills-floating {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Base Icon */
+.float-icon {
+  position: absolute;
+  width: 70px;
+  filter: drop-shadow(0 10px 15px rgba(0, 0, 0, 0.6));
+  animation: floatIcon 6s ease-in-out infinite;
+  --r: 0deg;
+}
+
+/* Icon Positions */
+.icon1 { top: 40px; left: 100px; --r: -15deg; }
+.icon2 { top: 80px; right: 160px; --r: 10deg; }
+.icon3 { top: 260px; left: 40px; --r: -20deg; }
+.icon4 { bottom: 240px; right: 60px; --r: 15deg; }
+.icon5 { bottom: 90px; left: 160px; --r: -12deg; }
+.icon6 { bottom: 70px; right: 180px; --r: 18deg; }
+
+/* Animation */
+@keyframes floatIcon {
+  0% {
+    transform: translateY(0) rotate(var(--r));
+  }
+  50% {
+    transform: translateY(-15px) rotate(var(--r));
+  }
+  100% {
+    transform: translateY(0) rotate(var(--r));
+  }
+}
+
+/* Skill Cards */
+.skill-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px;
+  position: relative;
+  z-index: 3;
+}
+
+.skill-card {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 20px;
+  padding: 40px;
+  backdrop-filter: blur(10px);
+}
+
+.skill-card h3 {
+  margin-bottom: 20px;
+}
+
+.skill-card ul {
+  list-style: none;
+  font-size: 13px;
+  opacity: 0.85;
+}
+
+.skill-card li {
+  margin-bottom: 10px;
+}
+
+/* ================= PROJECTS ================= */
+.project-box {
+  background: rgba(0, 0, 0, 0.5);
+  padding: 50px;
+  border-radius: 25px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+}
+
+.project img {
+  width: 100%;
+  border-radius: 15px;
+  margin-bottom: 20px;
+}
+
+.project h4 {
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+
+/* ================= CONTACT ================= */
+.contact {
+  position: relative;
+}
+
+.contact-form {
+  max-width: 500px;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.contact-form input,
+.contact-form textarea {
+  padding: 14px;
+  border-radius: 10px;
+  border: none;
+}
+
+.contact-form button {
+  padding: 14px;
+  border-radius: 30px;
+  border: none;
+  font-weight: bold;
+}
+
+/* CONTACT SIDE IMAGES */
+.contact {
+  position: relative;
+}
+
+.contact-icons {
+  position: absolute;
+  width: 160px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.contact-icons img {
+  width: 500px;
+  filter: drop-shadow(0 12px 20px rgba(0,0,0,0.6));
+}
+
+.contact-icons.left {
+  left: 250px;
+  bottom: 200px;
+}
+
+.contact-icons.right {
+  right: 250px;
+  bottom: 200px;
+}
+
+/* ================= PILLS ================= */
+.pill-links {
+  margin-top: 60px;
+}
+
+.pill-links span {
+  background: rgba(255,255,255,0.2);
+  padding: 8px 20px;
+  border-radius: 30px;
+  margin: 0 8px;
+  font-size: 12px;
+}
+
+/* ================= FOOTER ================= */
+footer {
+  text-align: center;
+  padding: 40px;
+  opacity: 0.7;
+}
+
+/* ================= MEDIA QUERIES ================= */
+
+/* DESKTOP */
+@media (max-width: 1200px) {
+  .hero {
+    grid-template-columns: 1fr 1fr;
+    padding: 60px;
+  }
+
+  .hero h1 {
+    font-size: 72px;
+  }
+
+  .hero-center img {
+    width: 100%;
+  }
+
+  .skill-cards,
+  .project-box {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* ================= TABLET ================= */
+@media (max-width: 1024px) {
+
+  /* HERO LAYOUT */
+  .hero {
+    grid-template-columns: 1fr;
+    text-align: center;
+    padding: 60px 30px;
+  }
+
+  .hero-center img {
+    max-width: 420px;
+    margin: 30px auto 0;
+  }
+
+  .hero h1 {
+    font-size: 52px;
+  }
+
+@media (min-width: 768px) and (max-width: 1024px) {
+
+  .floating-icons {
+    display: none;
+  }
+
+@media (min-width: 768px) and (max-width: 1024px) {
+
+  .contact-icons {
+    display: none !important;
+  }
+
+}
+
+
+}
+
+  /* CONTACT ICONS */
+  .contact-icons {
+    position: static;
+    justify-content: center;
+    width: auto;
+    margin-top: 20px;
+  }
+
+  .contact-icons img {
+    width: 120px;
+  }
+
+  /* GRID SECTIONS */
+  .skill-cards,
+  .project-box {
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+
+}
+
+
+/* ================= MOBILE ================= */
+@media (max-width: 768px) {
+
+  /* HERO */
+  .hero {
+    grid-template-columns: 1fr;
+    padding: 40px 16px;
+    text-align: center;
+  }
+
+  .hero h1 {
+    font-size: 38px;
+    line-height: 1.1;
+  }
+
+  .hero-center img {
+    width: 100%;
+    max-width: 320px;
+    margin: 30px auto 0;
+    border-radius: 25px;
+  }
+
+  .hero-desc {
+    font-size: 12px;
+    margin-top: 16px;
+  }
+
+  .dots {
+    justify-content: center;
+  }
+
+  /* NAV PILLS */
+  .pill-nav,
+  .pill-links {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .pill-links a,
+  .pill-nav a {
+    font-size: 11px;
+    padding: 6px 14px;
+  }
+
+  /* FLOATING HERO ICONS */
+  .floating-icons {
+    display: none;
+  }
+
+  /* SECTIONS */
+  section {
+    padding: 60px 16px;
+  }
+
+  h2 {
+    font-size: 30px;
+    margin-bottom: 40px;
+  }
+
+  /* SKILLS */
+  .skill-cards {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .skill-card {
+    padding: 28px;
+  }
+
+  /* PROJECTS */
+  .project-box {
+    grid-template-columns: 1fr;
+    padding: 30px;
+    gap: 24px;
+  }
+
+  /* CONTACT */
+  .contact-form {
+    width: 100%;
+  }
+
+  .contact-form input,
+  .contact-form textarea {
+    font-size: 13px;
+  }
+
+  .contact-form button {
+    font-size: 12px;
+  }
+
+  /* CONTACT ICONS */
+  .contact-icons {
+    display: none;
+  }
+
+  /* FOOTER */
+  footer {
+    font-size: 11px;
+    padding: 30px 16px;
+  }
+}
+
+@media (max-width: 768px) {
+
+  .skills-floating,
+  .float-icon {
+    display: none !important;
+  }
+
+  .skills h2 {
+    margin-bottom: 30px;
+  }
+
+  /* Skill cards */
+  .skill-cards {
+    margin-top: 20px;
+    gap: 20px;
+  }
+
+  .skill-card {
+    padding: 26px 22px;
+    border-radius: 18px;
+  }
+
+  .skill-card h3 {
+    font-size: 16px;
+    margin-bottom: 14px;
+  }
+
+  .skill-card ul {
+    font-size: 12px;
+    line-height: 1.6;
+  }
+}
